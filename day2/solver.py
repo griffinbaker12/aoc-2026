@@ -24,13 +24,10 @@ with open("input.txt") as f:
     freq = Counter(prog)
     curr, d = "r", 0
     while freq.total() != 0:
-        print("starting freq:", freq)
-
         # exhaust curr until it's 0
         while freq.get(curr):
             d += 6
             freq[curr] -= 1
-            print("curr:", curr, "d:", d)
 
         if freq.total() == 0:
             break
@@ -50,9 +47,6 @@ with open("input.txt") as f:
             i += 1 
 
         d += sub_d
-        print("curr:", curr, "sub_d:", sub_d, "d:", d)
-
-        if freq[curr] != 0:
-            freq[curr] -= 1
+        freq[curr] -= 1
 
     print(d)
