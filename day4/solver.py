@@ -2,7 +2,7 @@
 # goal is to minimize the len of instructions
 # so must be at least the len of unique chars
 with open("input.txt") as f:
-  patterns = f.read().splitlines()
+  patterns = ["".join(f.read().splitlines())]
   total = 0
   for p in patterns:
     u = set(p)
