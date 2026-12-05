@@ -1,31 +1,42 @@
-# #...#
-# .....
-# ..#.#
-# .....
-# #.#.#
-import math
-verts = set()
 with open('input.txt') as f:
     grid = f.read().strip().splitlines()
-    max_row_check = math.ceil(len(grid) / 2)
-    max_col_check = math.ceil(len(grid[0]) / 2)
-    sq_ct = 0
 
-    # assuming this holds for now
-    for r in range(len(grid)-1):
-        for c in range(len(grid[0])-1):
-            if grid[r][c] != '#':
-                continue
-            # find 1 edge, and then other 2 must follow the inverse of pattern
-            # that found the other one
-            # TODO: find every other '#' from here 
-            # and you flip the r + c once you have the other
+    trees = []
+    for r in range(len(grid)):
+      for c in range(len(grid[0])):
+        if grid[r][c] != '#':
+          continue
+        trees.append((r,c))
+    print(trees)
 
-            # topl, (r3, c0); (ro, c3)
-            # bl, ; (r0, c3) 
+    ct = 0
+    for i in range(len(trees)):
+      tlr, tlc = trees[i] 
+      if tlr == len(grid)-1 or tlc == len(grid[0])-1:
+        continue
+      for (tr, tc) in trees[i+1:]:
+        # skip any that are not bottom lefts
+        if tc > tlc or tr <= tlr :
+          continue
+        # (0,2) + (2, 1)
+        vert, hor = (tr-tlr), (tlc-tc)
+        # 2, 1
 
-    print(sq_ct)
+        # add ver1, hor2 to each point
+        for (r, c) in (trees[i], (tr, tc)):
+          rr = hor+r
+          cc = vert+c
+          if rr >= len(grid) or cc >= len(grid[0]):
+            break
+          elif grid[rr][cc] != '#':
+            break
+        else:
+          ct+=1
+
+    print(ct)
+
     # p1
+    # ct = 0
     # for r in range(len(grid)-1):
     #     for c in range(len(grid[0])-1):
     #         if grid[r][c] != '#':
@@ -58,6 +69,6 @@ with open('input.txt') as f:
     #                 checked+=1
     #                 continue
     #             elif grid[r][c_check] == '#' and grid[rr][c_check] == '#':
-    #                 sq_ct += 1
+    #                 ct += 1
     #             checked+=1
     #             # need to inc checked too
