@@ -7,11 +7,10 @@ with open('input.txt') as f:
         if grid[r][c] != '#':
           continue
         trees.append((r,c))
-    print(trees)
+    tree_set = set(trees)
 
     ct = 0
-    for i in range(len(trees)):
-      tlr, tlc = trees[i] 
+    for i, (tlr, tlc) in enumerate(trees):
       if tlr == len(grid)-1 or tlc == len(grid[0])-1:
         continue
       for (tr, tc) in trees[i+1:]:
@@ -22,15 +21,7 @@ with open('input.txt') as f:
         vert, hor = (tr-tlr), (tlc-tc)
         # 2, 1
 
-        # add ver1, hor2 to each point
-        for (r, c) in (trees[i], (tr, tc)):
-          rr = hor+r
-          cc = vert+c
-          if rr >= len(grid) or cc >= len(grid[0]):
-            break
-          elif grid[rr][cc] != '#':
-            break
-        else:
+        if (tlr+hor, tlc+vert) in tree_set and (tr+hor, tc+vert) in tree_set:
           ct+=1
 
     print(ct)
