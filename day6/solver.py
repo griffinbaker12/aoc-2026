@@ -1,13 +1,12 @@
 from collections import defaultdict, deque
-with open("input.txt") as f:
+with open("test.txt") as f:
     m = defaultdict(list)
     for line in f.read().splitlines():
         n, conns = line.split("-")
         for c in conns.split(","):
             m[n].append(c) 
             m[c].append(n)
-    cs = { k:v for k,v in m.items() if len(v) == 2 }
-    print(cs)
+    cs = [ k for k,v in m.items() if len(v) == 2 ]
     m2 = defaultdict(set)
     for c in cs:
         # bfs
@@ -23,8 +22,5 @@ with open("input.txt") as f:
                     q.append(wd)
                     vis.add(wd)
         m2[c] = vis
-    cks = list(cs.keys())
-    len(m2[cks[0]])
-    for v in m2[cks[0]]:
-        if v in m2[cks[1]] and v in m2[cks[2]] and v in m2[cks[3]]:
-            print(v)
+    for v,d in set.intersection(*(m2[c] for c in cs)):
+        print(v)
